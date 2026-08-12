@@ -1,0 +1,38 @@
+name: Fix Android Project Structure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fix project structure
+        run: |
+          mkdir -p app
+
+          if [ -d "src" ]; then
+            mv src app/
+          fi
+
+          if [ -f "build.gradle" ]; then
+            cp build.gradle app/build.gradle
+          fi
+
+          if [ -f "app/build.gradle" ]; then
+            :
+          fi
+
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+
+          git add .
+          git commit -m "Fix Android project structure" || echo "Nothing to commit"
+          git push
