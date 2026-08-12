@@ -1,0 +1,11 @@
+مساعد المعلم Pro v2.0 - Codemagic
+
+1) ارفع محتويات هذا المشروع إلى GitHub Repository.
+2) افتح Codemagic وسجل الدخول بحساب GitHub.
+3) اختر Add application ثم Android ثم مستودع Moalem-Pro.
+4) Codemagic سيقرأ codemagic.yaml تلقائياً.
+5) شغّل workflow: android-apk.
+6) بعد نجاح البناء ستجد ملف APK في Artifacts.
+
+ملاحظة:
+هذا المشروع مُجهز ليُبنى باستخدام Gradle المثبت في بيئة Codemagic، ولا يحتاج إلى رفع Android Studio.
